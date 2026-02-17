@@ -32,7 +32,9 @@ public class SaleController {
     public ResponseEntity<?> add(
         @Valid @RequestBody SaleRequest request
     ) {
-        return ResponseEntity.ok(request);
+        return ResponseEntity.ok(
+            saleServiceImpl.add(request)
+        );
     }
 
     // @PutMapping

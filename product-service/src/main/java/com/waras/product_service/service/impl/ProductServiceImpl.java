@@ -30,11 +30,19 @@ public class ProductServiceImpl implements ProductService {
     }
 
     public Product getById(Long id) {
+        return productRepository.findByIdAndStatusTrue(id)
+            .orElseThrow(() -> new ProductNotFoundException(
+                "Produk dengan id " +id+ " tidak ditemukkan"
+        ));
+    }
+
+    public Product getByIdIgnoreStatus(Long id) {
         return productRepository.findById(id)
             .orElseThrow(() -> new ProductNotFoundException(
                 "Produk dengan id " +id+ " tidak ditemukkan"
         ));
     }
+
 
     public Page<Product> getAll(String name, Pageable paged) {
         if (name == null || name.isBlank())
@@ -55,7 +63,7 @@ public class ProductServiceImpl implements ProductService {
     public Product patchUpdate(
         Long id, ProductPatchRequest req
     ) {
-        Product product = getById(id);
+        Product product = getByIdIgnoreStatus(id);
         if (req.getName() != null) 
             product.setName(req.getName());
         if (req.getDescription() != null) 
@@ -66,6 +74,8 @@ public class ProductServiceImpl implements ProductService {
             product.setPrice(req.getPrice());
         if (req.getStatus() != null) 
             product.setStatus(req.getStatus());
+        
+        if (product.getStock() == 0) product.setStatus(false);
         
         return productRepository.save(product);
     }

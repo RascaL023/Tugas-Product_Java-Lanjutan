@@ -7,4 +7,5 @@ import com.waras.sales_service.dto.response.ProductClientResponse;
 @Service
 public interface ProductClientService {
     ProductClientResponse getById(Long id);
+    void reduceStockProduct(Long id, Integer remainingStock);
 }

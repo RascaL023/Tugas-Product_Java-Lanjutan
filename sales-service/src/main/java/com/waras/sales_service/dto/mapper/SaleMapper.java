@@ -29,7 +29,7 @@ public class SaleMapper {
         response.setId(sale.getId());
         response.setDate(sale.getDate());
         response.setQty(sale.getQty());
-        // response.setTotal(sale.getTotal());
+        response.setTotal(sale.getTotal());
 
         return response;
     }
