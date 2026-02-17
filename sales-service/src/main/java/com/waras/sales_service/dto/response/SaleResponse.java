@@ -12,5 +12,6 @@ public class SaleResponse {
     private LocalDateTime date;
     private Map<Long, String> products;
     private Integer qty;
+    private Integer remainingStock;
     private Long total;
 }
