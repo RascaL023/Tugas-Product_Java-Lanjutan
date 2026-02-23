@@ -26,4 +26,6 @@ public class Sale {
     private Integer qty;
     @Column(name = "total")
     private Long total;
+    @Column(name = "deleted")
+    private Boolean deleted;
 }

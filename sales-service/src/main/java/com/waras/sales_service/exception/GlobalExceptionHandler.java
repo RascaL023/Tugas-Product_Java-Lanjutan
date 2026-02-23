@@ -52,6 +52,18 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(SaleNotFoundException.class)
+    public ResponseEntity<?> handleSaleNotFound(
+        SaleNotFoundException ex
+    ) {
+        return MessageUtil.error(
+            "Not Found", 
+            HttpStatus.NOT_FOUND, 
+            404, 
+            ex.getMessage()
+        );
+    }
+
     @ExceptionHandler(ParseException.class)
     public ResponseEntity<?> handleParseException(ParseException ex) {
         return MessageUtil.error(
